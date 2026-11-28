@@ -25,14 +25,14 @@
 #define TRUE  1
 
 /* Global variables. */
-char *compressSrc, *compressDest;
+static char *compressSrc, *compressDest;
 
-int compressLen; /* Length of the compressed array */
-int uncompressLen; /* Length of the data to compress */
-int compressUpto; /* Where we are up to in the compression */
+static int compressLen; /* Length of the compressed array */
+static int uncompressLen; /* Length of the data to compress */
+static int compressUpto; /* Where we are up to in the compression */
 
 /* Pseudo procedures */
-__inline int conend_of_data() {
+static __inline int conend_of_data() {
   if (compressUpto >= uncompressLen) {
     return TRUE;
   } else {
@@ -41,13 +41,13 @@ __inline int conend_of_data() {
 }
 
 
-__inline char conread_byte() {
+static __inline char conread_byte() {
   compressUpto++;
   return compressSrc[compressUpto-1];
 }
 
 
-__inline void conwrite_byte(char c) {
+static __inline void conwrite_byte(char c) {
   compressDest[compressLen] = c;
   compressLen++;
 }
